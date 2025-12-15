@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* === Wrapper (centers the entire text block) === */
+.layout-text-flip-wrapper {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+/* === Main container for both text and words === */
+.layout-text-flip-container {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline; /* aligns text + words evenly */
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+/* === Shared base style for both horizontal lines === */
+.layout-line-global {
+  position: fixed; /* full-screen alignment */
+  height: 2px;
+  background-color: white;
+  opacity: 0.8;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+/* === LEFT LINE (beside "Anonymous") === */
+.layout-line-left {
+  left: 0;
+  top: calc(57% + 3rem); /* ✅ moves line just below text baseline */
+  transform: translateY(-50%);
+  width: var(--line-left-width, 200px);
+}
+
+/* === RIGHT LINE (beside rotating words) === */
+.layout-line-right {
+  right: 0;
+  top: calc(57% + 3rem); /* ✅ same vertical alignment as left line */
+  transform: translateY(-50%);
+  width: var(--line-right-width, 200px);
+}
+
+/* === 1️⃣ "Anonymous" Text === */
+.layout-text-flip-title {
+  font-family: "RoadRadio", sans-serif;
+  color: white;
+  font-size: 5rem; /* 🔹 adjust here for title size */
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* === 2️⃣ Rotating Words Container === */
+.layout-text-flip-words {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* === 3️⃣ Each Rotating Word === */
+.layout-text-flip-word {
+  font-family: "PerfectDOS", monospace;
+  color: #54ef44;
+  font-weight: 700;
+  font-size: 4rem; /* 🔹 adjust here for word size */
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.05em; /* space between letters */
+
+  /* retro CRT-style glow */
+  text-shadow:
+    0 0 2px #54ef44,
+    0 0 2px rgba(84, 239, 68, 0.6),
+    1px 0 #54ef44,
+    -1px 0 #54ef44;
+}
